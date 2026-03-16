@@ -1,0 +1,18 @@
+{
+  "name": "app-doc-tool",
+  "version": "1.0.0",
+  "description": "Universal API documentation tool — works with any localhost HTTP server",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "http-proxy": "^1.18.1"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.39.1"
+  }
+}

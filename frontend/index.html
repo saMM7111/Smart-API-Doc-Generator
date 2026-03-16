@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Docs — Auto-Generated</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #1a1a24;
+      --surface3: #22222f;
+      --border: #2a2a3a;
+      --text: #e8e8f0;
+      --text-muted: #6b6b85;
+      --text-dim: #3a3a52;
+      --accent: #7c6bff;
+      --accent-glow: rgba(124, 107, 255, 0.15);
+      --green: #3ddc97;
+      --green-bg: rgba(61, 220, 151, 0.08);
+      --red: #ff5f6d;
+      --red-bg: rgba(255, 95, 109, 0.08);
+      --yellow: #ffd166;
+      --yellow-bg: rgba(255, 209, 102, 0.08);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.08);
+      --orange: #ff9f4a;
+      --orange-bg: rgba(255, 159, 74, 0.08);
+      --purple: #c084fc;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; overflow-x: hidden; }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(124,107,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,107,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none; z-index: 0;
+    }
+    .layout { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+    .sidebar { width: 280px; min-width: 280px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    .sidebar-header { padding: 24px 20px 20px; border-bottom: 1px solid var(--border); }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, var(--accent), var(--purple)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .logo-text { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+    .api-info-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-glow); border: 1px solid var(--accent); border-radius: 20px; padding: 4px 10px; font-family: var(--mono); font-size: 11px; color: var(--accent); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .search-box { margin: 16px 20px 0; position: relative; }
+    .search-box input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px 8px 34px; color: var(--text); font-family: var(--mono); font-size: 12px; outline: none; transition: border-color 0.2s; }
+    .search-box input::placeholder { color: var(--text-muted); }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 13px; }
+    .tag-section { padding: 8px 0; }
+    .tag-header { padding: 10px 20px 6px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; }
+    .tag-count { background: var(--surface3); border-radius: 10px; padding: 1px 7px; font-size: 10px; color: var(--text-muted); }
+    .nav-item { padding: 7px 20px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: background 0.15s; border-left: 2px solid transparent; font-size: 13px; }
+    .nav-item:hover { background: var(--surface2); }
+    .nav-item.active { background: var(--accent-glow); border-left-color: var(--accent); }
+    .nav-item.active .nav-path { color: var(--accent); }
+    .method-badge { font-family: var(--mono); font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px; min-width: 46px; text-align: center; }
+    .nav-path { font-family: var(--mono); font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .main { flex: 1; overflow-y: auto; }
+    .topbar { position: sticky; top: 0; z-index: 10; background: rgba(10,10,15,0.9); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .topbar-title { font-size: 13px; color: var(--text-muted); font-family: var(--mono); }
+    .topbar-title span { color: var(--text); }
+    .topbar-actions { display: flex; gap: 8px; }
+    .btn { padding: 6px 14px; border-radius: 7px; font-family: var(--mono); font-size: 11px; cursor: pointer; border: none; transition: all 0.2s; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { opacity: 0.85; }
+    .content { padding: 32px; max-width: 900px; }
+    .overview-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .stat-value { font-size: 28px; font-weight: 800; color: var(--text); }
+    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-family: var(--mono); }
+    .endpoint-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; transition: border-color 0.2s; }
+    .endpoint-card:hover { border-color: var(--surface3); }
+    .endpoint-header { padding: 16px 20px; display: flex; align-items: center; gap: 14px; cursor: pointer; user-select: none; }
+    .endpoint-header:hover { background: var(--surface2); }
+    .endpoint-info { flex: 1; }
+    .endpoint-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .endpoint-path { font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+    .endpoint-meta { display: flex; align-items: center; gap: 8px; }
+    .chevron { color: var(--text-muted); font-size: 12px; transition: transform 0.2s; }
+    .chevron.open { transform: rotate(90deg); }
+    .deprecated-badge { font-size: 10px; background: var(--red-bg); color: var(--red); border: 1px solid var(--red); border-radius: 4px; padding: 1px 6px; font-family: var(--mono); }
+    .secure-icon { color: var(--yellow); font-size: 12px; }
+    .endpoint-body { border-top: 1px solid var(--border); }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); }
+    .tab { padding: 10px 18px; font-size: 12px; font-family: var(--mono); cursor: pointer; color: var(--text-muted); border-bottom: 2px solid transparent; transition: all 0.15s; }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-content { padding: 20px; }
+    .param-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+    .param-table th { text-align: left; padding: 8px 12px; color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+    .param-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .param-table tr:last-child td { border-bottom: none; }
+    .param-name { color: var(--accent); }
+    .param-in { color: var(--text-muted); font-size: 10px; }
+    .param-type { color: var(--blue); }
+    .param-required { color: var(--red); font-size: 10px; }
+    .param-desc { color: var(--text-muted); font-size: 11px; line-height: 1.5; }
+    .enum-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .enum-pill { background: var(--surface3); border-radius: 4px; padding: 1px 6px; font-size: 10px; color: var(--purple); }
+    .schema-block { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-family: var(--mono); font-size: 12px; }
+    .schema-prop { display: flex; gap: 12px; padding: 4px 0; }
+    .schema-key { color: var(--green); min-width: 140px; }
+    .schema-type { color: var(--blue); }
+    .schema-detail { color: var(--text-muted); }
+    .schema-required-mark { color: var(--red); }
+    .response-item { margin-bottom: 12px; }
+    .response-code { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; font-family: var(--mono); font-size: 12px; margin-bottom: 6px; }
+    .response-desc { font-size: 12px; color: var(--text-muted); margin-left: 4px; }
+    .try-it { }
+    .try-field { margin-bottom: 14px; }
+    .try-label { font-size: 11px; color: var(--text-muted); font-family: var(--mono); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .try-label .req { color: var(--red); }
+    .try-input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 8px 12px; color: var(--text); font-family: var(--mono); font-size: 12px; outline: none; transition: border-color 0.2s; }
+    .try-input:focus { border-color: var(--accent); }
+    .try-textarea { min-height: 120px; resize: vertical; }
+    .execute-btn { background: linear-gradient(135deg, var(--accent), var(--purple)); color: white; border: none; padding: 10px 24px; border-radius: 8px; font-family: var(--mono); font-size: 13px; cursor: pointer; font-weight: 600; transition: opacity 0.2s; display: flex; align-items: center; gap: 8px; }
+    .execute-btn:hover { opacity: 0.85; }
+    .execute-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .response-box { margin-top: 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .response-header { padding: 10px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 12px; }
+    .response-body { padding: 16px; font-family: var(--mono); font-size: 12px; overflow-x: auto; white-space: pre; color: var(--text-muted); line-height: 1.6; }
+    .GET    { background: var(--green-bg);  color: var(--green);  }
+    .POST   { background: var(--blue-bg);   color: var(--blue);   }
+    .PUT    { background: var(--yellow-bg); color: var(--yellow); }
+    .PATCH  { background: var(--orange-bg); color: var(--orange); }
+    .DELETE { background: var(--red-bg);    color: var(--red);    }
+    .rc-200, .rc-201, .rc-204 { background: var(--green-bg);  color: var(--green);  }
+    .rc-400, .rc-401, .rc-404, .rc-409, .rc-422 { background: var(--red-bg); color: var(--red); }
+    .rc-500 { background: var(--yellow-bg); color: var(--yellow); }
+    .empty { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-icon { font-size: 40px; margin-bottom: 16px; }
+    .empty h3 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
+    .empty p { font-size: 13px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.6s linear infinite; }
+    .json-key    { color: var(--purple); }
+    .json-string { color: var(--green);  }
+    .json-number { color: var(--orange); }
+    .json-bool   { color: var(--blue);   }
+    .json-null   { color: var(--text-muted); }
+    .url-bar { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 12px; word-break: break-all; }
+    .url-bar span { color: var(--accent); }
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 12px; font-weight: 700; }
+    .no-params { color: var(--text-muted); font-family: var(--mono); font-size: 12px; font-style: italic; padding: 12px 0; }
+    .tag-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tag-pill { background: var(--accent-glow); border: 1px solid var(--accent); color: var(--accent); border-radius: 20px; padding: 3px 10px; font-size: 11px; font-family: var(--mono); }
+    .copy-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); border-radius: 6px; padding: 4px 10px; font-family: var(--mono); font-size: 10px; cursor: pointer; transition: all 0.15s; }
+    .copy-btn:hover  { border-color: var(--accent); color: var(--accent); }
+    .copy-btn.copied { border-color: var(--green);  color: var(--green);  }
+    .req { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="src/utils/helpers.js"></script>
+  <script type="text/babel" src="src/data/demoSpec.js"></script>
+  <script type="text/babel" src="src/data/publicSpecs.js"></script>
+  <script type="text/babel" src="src/components/CopyBtn.js"></script>
+  <script type="text/babel" src="src/components/SchemaView.js"></script>
+  <script type="text/babel" src="src/components/TryIt.js"></script>
+  <script type="text/babel" src="src/components/EndpointCard.js"></script>
+  <script type="text/babel" src="src/components/Overview.js"></script>
+  <script type="text/babel" src="src/components/Sidebar.js"></script>
+  <script type="text/babel" src="src/components/Topbar.js"></script>
+  <script type="text/babel" src="src/components/App.js"></script>
+
+  <script type="text/babel">
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      React.createElement(App)
+    );
+  </script>
+</body>
+</html>
