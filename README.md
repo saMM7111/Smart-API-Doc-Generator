@@ -49,5 +49,3 @@ Universal API documentation viewer and traffic capture utility for any local HTT
 - Dependencies: express, cors, body-parser, http-proxy; puppeteer is a devDependency (optional).
 - Adjust default server URL or proxy ports in frontend/src/components/App.js if needed.
 
-## Status
-License not specified.
